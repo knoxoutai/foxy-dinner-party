@@ -3,20 +3,18 @@
 # Times are wall-clock in the zone from src/config.ts.
 # The day after `date`, the next build lists it in the Archive. See README.md.
 #
-# The evening is TBD. `date` is a December placeholder after Thanksgiving so
-# Home stays Thanksgiving through November 26, then this party can take over.
-# `time` and `endTime` are required by the schema; they are not a published
-# hold. Leave showCalendar off until the day and hour are real.
+# Saturday, December 19, 2026. Doors at 5:00 PM Pacific; the hold ends at 10:00 PM.
+# `time` and `endTime` are wall-clock in America/Los_Angeles (see src/config.ts).
 # rsvpUrl opens the "Christmas White Elephant 2026" tab of the shared workbook.
 # Thanksgiving keeps the same spreadsheet without this gid.
 
 title: "Foxy's White Elephant Christmas: Abandoned Packages, Dubious Treasures, and the Gift Nobody Claims!"
-date: "2026-12-20"
-dateLabel: "December 2026 — Date TBD"
-time: "18:00"
+date: "2026-12-19"
+dateLabel: "Saturday, December 19, 2026"
+time: "17:00"
 endTime: "22:00"
-doors: "TBD"
-summary: "A black-and-gold White Elephant Christmas where every gift comes from a flat of abandoned packages, and whoever ends up with one must invent who ordered it and why it matters."
+doors: "5:00 PM"
+summary: "A black-and-gold White Elephant Christmas on Saturday, December 19, 2026. Doors open at 5:00 PM PT for dinner, and every gift comes from a flat of abandoned packages — whoever ends up with one must invent who ordered it and why it matters."
 rsvpUrl: "https://docs.google.com/spreadsheets/d/1a-KkhFHaeCP966Ak75BzxpR5PX4f3BLOmeK2XYbZXOU/edit#gid=30468620"
 rsvpLabel: "RSVP & Claim a Mystery Package!"
 location: "Foxy's Dinner Party"
@@ -29,7 +27,7 @@ ogImage: /images/christmas-2026/og.jpg
 sections:
   - type: prose
     paragraphs:
-      - "Gather 'round, jewel thieves of the heart and anyone who has ever smiled at a present and thought, what have I done to deserve this? You're cordially invited to **Foxy's White Elephant Christmas**, a black-and-gold party in **December 2026**. The day is still being sealed in wax — **date TBD** — and the hour will be announced once the dining room is promised."
+      - "Gather 'round, jewel thieves of the heart and anyone who has ever smiled at a present and thought, what have I done to deserve this? You're cordially invited to **Foxy's White Elephant Christmas**, a black-and-gold party on **Saturday, December 19, 2026**. Doors open at **5:00 PM PT** for dinner, with the candles lit and the flat of abandoned packages on the table."
       - "You do **not** need to bring a gift. The presents are provided. A **flat of abandoned packages** — ordered by strangers, never collected, contents unknown even to us — **is** the White Elephant. That flat is the entire gift pool. There is no second pile, and nothing for you to wrap at home."
       - "Whatever package you end up with, you must **create a story**. Tell the table **who originally ordered it** and **why it is important**. Funny, dramatic, or magnificently absurd. The wrapping is a mystery. The biography is your invention."
       - "Whether you come to steal, to be stolen from, or simply to eat something glittering by candlelight, there is a chair for you. [Claim a package](rsvp) from the flat when you RSVP — one per player — so we know you are in the game. A dish is welcome. A present from your closet is not."
@@ -99,15 +97,16 @@ sections:
     paragraphs:
       - "The White Elephant takes its name from a legend about rare, expensive, and spectacularly inconvenient presents — the sort of gift that looks like an honor and eats like a responsibility. Ours arrive as a flat of abandoned packages: boxes with no card and no one left to explain the order. That explaining is your privilege. We are simply giving the tradition better lighting, a fox in a top hat, and a table that refuses to be sensible."
   - type: callout
-    heading: "The Date Is Still Under Wraps"
+    heading: "Mark Your Calendar:"
+    showCalendar: true
     paragraphs:
-      - "The party is a **December 2026** evening. The day itself is **TBD**, and so is the hour the doors open. We will not put a calendar hold on a night we have not promised. When the date is sealed, this page will say so, and a proper calendar card will appear here."
-      - "Until then, [RSVP](rsvp) to claim your seat and a mystery package from the flat. You still do not need to bring a gift. We will write when the doors have an hour."
+      - "The festivities begin on **Saturday, December 19, 2026**. Doors open at **5:00 PM PT** for dinner, and the room stays lit until about **10:00 PM PT**. The packages will not wait, and neither will the roast."
+      - "[RSVP](rsvp) to claim your seat and a mystery package from the flat. You still do not need to bring a gift."
   - type: rsvp
     heading: "RSVP to Foxy's White Elephant Christmas!"
     kicker: "Packages, Pilfering & Pomegranate"
     paragraphs:
-      - "Join us for a glowing December evening — **date TBD**, and worth clearing the month for."
+      - "Join us for a glowing evening on **Saturday, December 19, 2026**. Doors open at **5:00 PM PT** for dinner — worth clearing the calendar for."
       - "Whether you come to steal a package from the flat, invent who ordered it, or simply sit near the roast until someone else is brave, the table has room. You do not need to bring a gift. Come ready to laugh, eat, and lie beautifully about why the thing in your hands matters."
   - type: callout
     heading: "Special Requests"
