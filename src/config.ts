@@ -8,3 +8,9 @@
  * If you switch zones, move that cron so it still runs after local midnight.
  */
 export const timeZone = 'America/Los_Angeles';
+
+/**
+ * Origin of the Vercel RSVP API, no trailing slash.
+ * Set PUBLIC_RSVP_API_URL at build time. The GHL token never belongs here.
+ */
+export const rsvpApiUrl = (import.meta.env.PUBLIC_RSVP_API_URL ?? '').replace(/\/$/, '');

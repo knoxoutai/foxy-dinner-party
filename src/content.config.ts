@@ -95,8 +95,13 @@ const events = defineCollection({
     endTime: z.string().regex(/^\d{2}:\d{2}$/),
     doors: z.string(),
     summary: z.string(),
-    rsvpUrl: z.string().url(),
-    rsvpLabel: z.string(),
+    rsvpMode: z.enum(['sheet', 'form']).optional(),
+    rsvpUrl: z.string().url().optional(),
+    rsvpLabel: z.string().optional(),
+    capacity: z.number().int().positive().optional(),
+    theme: z.enum(['retro']).optional(),
+    dinner: z.string().optional(),
+    shortFaq: z.boolean().optional(),
     location: z.string().optional(),
     address: z.string().optional(),
     hero: z.string(),
@@ -106,6 +111,20 @@ const events = defineCollection({
     heroFrame: z.boolean().optional(),
     ogImage: z.string(),
     sections: z.array(section).min(1),
+  })
+  .superRefine((data, ctx) => {
+    const mode = data.rsvpMode ?? 'sheet';
+    if (mode === 'sheet') {
+      if (!data.rsvpUrl) {
+        ctx.addIssue({ code: 'custom', path: ['rsvpUrl'], message: 'Sheet RSVP needs rsvpUrl' });
+      }
+      if (!data.rsvpLabel) {
+        ctx.addIssue({ code: 'custom', path: ['rsvpLabel'], message: 'Sheet RSVP needs rsvpLabel' });
+      }
+    }
+    if (mode === 'form' && !data.capacity) {
+      ctx.addIssue({ code: 'custom', path: ['capacity'], message: 'Form RSVP needs capacity' });
+    }
   }),
 });
 

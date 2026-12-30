@@ -32,8 +32,12 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Test RSVP API
+        run: npm test --prefix rsvp-api
       - name: Build
         run: npm run build
+        env:
+          PUBLIC_RSVP_API_URL: ${{ vars.PUBLIC_RSVP_API_URL }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

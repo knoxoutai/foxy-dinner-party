@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Original NES-era pixel hunt scene with ducks, a crosshair, and classic-game homages">
+  <rect width="1280" height="720" fill="#3cbcfc"/>
+  <rect width="1280" height="140" fill="#0078f8"/>
+  <rect y="520" width="1280" height="110" fill="#00a800"/>
+  <rect y="630" width="1280" height="90" fill="#000"/>
+  <rect x="8" y="8" width="1264" height="704" fill="none" stroke="#e7c56a" stroke-width="10"/>
+  <text x="640" y="500" text-anchor="middle" fill="#fcfcfc" font-family="monospace" font-size="36">PRESS START</text>
+  <text x="40" y="690" fill="#fcfcfc" font-family="monospace" font-size="28">SHOT</text>
+  <text x="280" y="690" fill="#fcfcfc" font-family="monospace" font-size="28">HIT</text>
+  <text x="980" y="690" fill="#fcfcfc" font-family="monospace" font-size="28">SCORE 01200</text>
+</svg>

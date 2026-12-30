@@ -11,7 +11,7 @@ if (!featured) {
 }
 ---
 
-<Base title={featured.data.title} description={featured.data.summary} image={featured.data.ogImage} path="/">
+<Base title={featured.data.title} description={featured.data.summary} image={featured.data.ogImage} path="/" theme={featured.data.theme}>
   <div class="page">
     <EventView event={featured} featured />
   </div>
