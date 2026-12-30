@@ -16,7 +16,7 @@ time: "14:00"
 endTime: "22:00"
 doors: "2:00 PM PT"
 dinner: "5:00 PM PT"
-summary: "A black-and-gold Duck Hunt party on Saturday, February 27, 2027. Doors at 2:00 PM PT, dinner at 5:00 PM PT, with 80s and 90s Nintendo and Sega on the big screen. Bring nothing but yourself."
+summary: "A retro Duck Hunt game night on Saturday, February 27, 2027. Doors at 2:00 PM PT, dinner at 5:00 PM PT, with 80s and 90s Nintendo and Sega on the big screen. Bring nothing but yourself."
 rsvpMode: form
 rsvpLabel: "Press Start — RSVP"
 capacity: 30
@@ -24,7 +24,7 @@ theme: retro
 shortFaq: true
 location: "Foxy's Dinner Party"
 hero: /images/february-2027/hero.webp
-heroAlt: "Original NES-era pixel scene: ducks in a blue sky, a crosshair, and playful homages to maze, block, platform, space, and girder games, framed in Foxy gold"
+heroAlt: "Original NES-era pixel scene: ducks in a blue sky, a crosshair, and playful homages to maze, block, platform, space, and girder games"
 heroWidth: 1280
 heroHeight: 720
 heroFrame: false
@@ -32,8 +32,8 @@ ogImage: /images/february-2027/og.jpg
 sections:
   - type: prose
     paragraphs:
-      - "Gather 'round, high-score hunters and anyone who still blows on a cartridge. You're cordially invited to **Foxy's Duck Hunt**, a black-and-gold retro game night on **Saturday, February 27, 2027**. Doors open at **2:00 PM PT**. Dinner is at **5:00 PM PT**. The NES and the Genesis will already be warm."
-      - "This is an afternoon of **Duck Hunt**, 80s and 90s Nintendo and Sega, and a table that still knows how to dress for dinner. Crosshairs optional. Appetite mandatory. Think pixel glow, gold trim, and a fox who takes the leaderboard personally."
+      - "Gather 'round, high-score hunters and anyone who still blows on a cartridge. You're cordially invited to **Foxy's Duck Hunt**, a retro arcade game night on **Saturday, February 27, 2027**. Doors open at **2:00 PM PT**. Dinner is at **5:00 PM PT**. The NES and the Genesis will already be warm."
+      - "This is an afternoon of **Duck Hunt**, 80s and 90s Nintendo and Sega, and a table that still knows how to dress for dinner. Crosshairs optional. Appetite mandatory. Think pixel glow, title-screen bravado, and a fox who takes the leaderboard personally."
       - "You bring **nothing**. No dish, no potluck tray, no host gift. Show up, eat, play, and try not to shoot the dog. [Press Start](rsvp) if you want a seat — there are **30** of them."
   - type: actions
     links:
@@ -43,7 +43,7 @@ sections:
     heading: "How the Night Plays"
     lead: "Three continues, no quarters required:"
     paragraphs:
-      - "We'll keep the room in Foxy black and gold, with just enough 8-bit mischief to make the chandelier feel like a boss fight."
+      - "We'll keep the room in full arcade mode, with just enough 8-bit mischief to make the chandelier feel like a boss fight."
     steps:
       - label: "Doors"
         text: "2:00 PM PT. Controllers out, cocktails up, first rounds of Duck Hunt while people arrive."
