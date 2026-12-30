@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Pixel-art placeholder: gold ducks, a crosshair, and Press Start on a black field">
+  <rect width="1280" height="720" fill="#100e0c"/>
+  <rect x="22" y="22" width="1236" height="676" fill="none" stroke="#e7c56a" stroke-width="3"/>
+  <rect x="30" y="30" width="1220" height="660" fill="none" stroke="#a7843c" stroke-width="1"/>
+  <text x="48" y="62" fill="#e7c56a" font-family="monospace" font-size="22">1UP  FOXY</text>
+  <text x="980" y="62" fill="#e7c56a" font-family="monospace" font-size="22">HI  35000</text>
+  <g fill="#c4923e">
+    <rect x="222" y="164" width="56" height="14"/><rect x="208" y="178" width="84" height="14"/>
+    <rect x="194" y="192" width="112" height="28"/><rect x="180" y="220" width="140" height="28"/>
+    <rect x="194" y="248" width="126" height="28"/><rect x="222" y="276" width="42" height="14"/>
+    <rect x="278" y="276" width="42" height="14"/>
+  </g>
+  <rect x="292" y="192" width="14" height="14" fill="#fff"/>
+  <rect x="320" y="206" width="28" height="14" fill="#e8a840"/>
+  <circle cx="430" cy="250" r="46" fill="none" stroke="#e7c56a" stroke-width="4"/>
+  <circle cx="430" cy="250" r="14" fill="none" stroke="#e7c56a" stroke-width="3"/>
+  <path d="M374 250h28M458 250h28M430 194v28M430 278v28" stroke="#e7c56a" stroke-width="4"/>
+  <text x="640" y="490" text-anchor="middle" fill="#fff1c4" font-family="monospace" font-size="48">DUCK HUNT</text>
+  <text x="640" y="540" text-anchor="middle" fill="#e7c56a" font-family="monospace" font-size="22">RETRO GAME NIGHT</text>
+  <text x="640" y="590" text-anchor="middle" fill="#f6f0e4" font-family="monospace" font-size="18">PRESS START</text>
+  <text x="640" y="660" text-anchor="middle" fill="#e7c56a" font-family="serif" font-size="22">FOXY'S DINNER PARTY · FEB 27 2027</text>
+</svg>

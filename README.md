@@ -29,7 +29,11 @@ Header fields:
 | `date` | `YYYY-MM-DD`. Home vs Archive uses this |
 | `dateLabel`, `doors` | How the date and arrival time read on the page |
 | `time`, `endTime` | 24-hour wall clock for the calendar hold. The zone is `timeZone` in `src/config.ts` (currently `America/Los_Angeles`), not a per-party field |
-| `rsvpUrl`, `rsvpLabel` | The Google Sheet (or whatever replaces it) and the button text |
+| `rsvpUrl`, `rsvpLabel` | Sheet RSVP link and button text. Omit both when `rsvpMode` is `form` |
+| `rsvpMode` | `sheet` (default) or `form` for the on-site RSVP |
+| `capacity` | Seat count when `rsvpMode` is `form` |
+| `dinner` | Optional dinner time shown beside doors |
+| `theme` | Optional. `retro` adds 8-bit accents for that party only |
 | `location`, `address` | Optional. Shown on the calendar hold. Leave `address` off until you want a street published |
 | `hero`, `ogImage` | Page image, and the 1200×630 social preview |
 | `sections` | The invitation, in order |
@@ -61,6 +65,8 @@ To feature a different upcoming party, give it the earliest `date` among parties
 In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 `public/CNAME` is published as `foxydinnerparty.com`. The workflow deploys `dist/` on every push to `main`.
+
+On-site RSVP posts to the Vercel project in `rsvp-api/`. Set the GitHub Actions variable `PUBLIC_RSVP_API_URL` to that API origin (no trailing slash) so the static build knows where to send the form. Deploy steps and secrets live in `rsvp-api/README.md`. The GoHighLevel token never goes in this site.
 
 ### DNS
 

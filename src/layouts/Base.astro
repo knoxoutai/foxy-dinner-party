@@ -8,9 +8,10 @@ interface Props {
   description: string;
   image: string;
   path?: string;
+  theme?: 'retro';
 }
 
-const { title, description, image, path } = Astro.props;
+const { title, description, image, path, theme } = Astro.props;
 const site = Astro.site ?? new URL('https://foxydinnerparty.com');
 const pagePath = path ?? Astro.url.pathname;
 const canonical = new URL(pagePath, site).href;
@@ -46,8 +47,16 @@ const imageUrl = new URL(image, site).href;
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
       rel="stylesheet"
     />
+    {
+      theme === 'retro' && (
+        <link
+          href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+          rel="stylesheet"
+        />
+      )
+    }
   </head>
-  <body>
+  <body class:list={[{ 'theme-retro': theme === 'retro' }]}>
     <a class="skip" href="#content">Skip to content</a>
     <Header />
     <main id="content">

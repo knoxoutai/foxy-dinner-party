@@ -4,11 +4,27 @@ import Base from '../layouts/Base.astro';
 import FanRule from '../components/FanRule.astro';
 import faq from '../data/faq.json';
 import { pickFeatured } from '../lib/events';
-import { renderInline } from '../lib/inline';
+import { plainText, renderInline } from '../lib/inline';
 
 const featured = pickFeatured(await getCollection('events'));
-const rsvp = featured?.data.rsvpUrl ?? 'https://docs.google.com/spreadsheets/d/1a-KkhFHaeCP966Ak75BzxpR5PX4f3BLOmeK2XYbZXOU/edit?usp=sharing';
+const onsiteRsvp = featured?.data.rsvpMode === 'form';
+const rsvp = onsiteRsvp
+  ? '/#rsvp'
+  : (featured?.data.rsvpUrl ?? 'https://docs.google.com/spreadsheets/d/1a-KkhFHaeCP966Ak75BzxpR5PX4f3BLOmeK2XYbZXOU/edit?usp=sharing');
+const rsvpExternal = !onsiteRsvp;
 const image = featured?.data.ogImage ?? '/images/thanksgiving/og.jpg';
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.questions.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: plainText(item.answer),
+    },
+  })),
+};
 ---
 
 <Base
@@ -24,7 +40,7 @@ const image = featured?.data.ogImage ?? '/images/thanksgiving/og.jpg';
         <h1 class="display">{faq.titleLead}</h1>
         <p class="display-sub">{faq.titleTail}</p>
       </header>
-      <p class="lede prose" style="margin-top:1.5rem" set:html={renderInline(faq.intro, rsvp)} />
+      <p class="lede prose" style="margin-top:1.5rem" set:html={renderInline(faq.intro, rsvp, rsvpExternal)} />
 
       <div class="qa-list">
         {
@@ -36,7 +52,7 @@ const image = featured?.data.ogImage ?? '/images/thanksgiving/og.jpg';
                 <span class="qa-icon" aria-hidden="true"></span>
               </summary>
               <div class="qa-a">
-                <p set:html={renderInline(item.answer, rsvp)} />
+                <p set:html={renderInline(item.answer, rsvp, rsvpExternal)} />
               </div>
             </details>
           ))
@@ -51,7 +67,7 @@ const image = featured?.data.ogImage ?? '/images/thanksgiving/og.jpg';
             faq.facts.map((fact) => (
               <article class="fact">
                 <h3>{fact.label}</h3>
-                <p set:html={renderInline(fact.body, rsvp)} />
+                <p set:html={renderInline(fact.body, rsvp, rsvpExternal)} />
               </article>
             ))
           }
@@ -61,13 +77,19 @@ const image = featured?.data.ogImage ?? '/images/thanksgiving/og.jpg';
       <div class="closing">
         <FanRule />
         <h2 class="section-title" style="margin-top:1.5rem">{faq.closingHeading}</h2>
-        <p class="lede" set:html={renderInline(faq.closing, rsvp)} />
+        <p class="lede" set:html={renderInline(faq.closing, rsvp, rsvpExternal)} />
         <div class="actions center">
-          <a class="btn" href={rsvp} target="_blank" rel="noopener noreferrer">
-            {faq.cta}<span class="sr-only"> (opens in a new tab)</span>
+          <a
+            class="btn"
+            href={rsvp}
+            target={rsvpExternal ? '_blank' : undefined}
+            rel={rsvpExternal ? 'noopener noreferrer' : undefined}
+          >
+            {faq.cta}{rsvpExternal && <span class="sr-only"> (opens in a new tab)</span>}
           </a>
         </div>
       </div>
     </div>
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </Base>

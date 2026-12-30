@@ -1,0 +1,186 @@
+---
+interface Props {
+  eventSlug: string;
+  apiUrl: string;
+  capacity: number;
+  arrivalLabel: string;
+}
+
+const { eventSlug, apiUrl, capacity, arrivalLabel } = Astro.props;
+const configured = Boolean(apiUrl);
+---
+
+<div
+  class="rsvp-form-wrap"
+  id="rsvp"
+  data-rsvp-root
+  data-event={eventSlug}
+  data-api={apiUrl}
+  data-capacity={String(capacity)}
+>
+  <p class="seats-remaining" data-seats>
+    {capacity} seats · checking availability…
+  </p>
+
+  <div class="rsvp-status" data-status hidden></div>
+
+  <form class="rsvp-form" data-form novalidate>
+    <label>
+      <span>Name</span>
+      <input type="text" name="name" autocomplete="name" required maxlength="80" />
+    </label>
+    <label>
+      <span>Email</span>
+      <input type="email" name="email" autocomplete="email" required maxlength="120" />
+    </label>
+    <label>
+      <span>Number of guests, including you</span>
+      <input type="number" name="partySize" min="1" max="6" step="1" value="1" required />
+    </label>
+    <label>
+      <span>Allergies / food restrictions <em>(optional)</em></span>
+      <textarea name="allergies" rows="3" maxlength="1000" placeholder="Nuts, gluten, vegetarian…"></textarea>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="futureInvites" />
+      <span>Invite me to future Foxy parties</span>
+    </label>
+    <div class="hp" aria-hidden="true">
+      <label>
+        Website
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <p class="form-error" data-error hidden></p>
+    <button class="btn" type="submit" data-submit disabled={!configured}>
+      {configured ? 'Press Start — RSVP' : 'RSVP opens soon'}
+    </button>
+    {
+      !configured && (
+        <p class="fine">The RSVP desk is not connected yet. Check back shortly.</p>
+      )
+    }
+    <p class="fine arrival-note">{arrivalLabel}</p>
+  </form>
+
+  <div class="rsvp-confirm panel" data-confirm hidden>
+    <p class="kicker">Continue?</p>
+    <h3 class="section-title">You're on the list</h3>
+    <p class="spam-note">
+      Check your spam or promotions folder: our confirmation email comes from
+      noreply@mail.foxydinnerparty.com and may land there. Please mark it Not Spam.
+    </p>
+    <p>
+      That address can't receive replies, so changes go through this site. Send the form
+      again with the same email to update your party size or allergies.
+    </p>
+  </div>
+
+  <div class="rsvp-full panel" data-full hidden>
+    <p class="kicker">Game over</p>
+    <h3 class="section-title">We're full</h3>
+    <p>All {capacity} seats for this party are taken. If a seat opens, this page will say so.</p>
+  </div>
+</div>
+
+<script>
+  function ready(root: HTMLElement) {
+    const api = (root.dataset.api ?? '').replace(/\/$/, '');
+    const eventSlug = root.dataset.event ?? '';
+    const capacity = Number(root.dataset.capacity ?? '35');
+    const form = root.querySelector<HTMLFormElement>('[data-form]');
+    const seatsEl = root.querySelector<HTMLElement>('[data-seats]');
+    const errorEl = root.querySelector<HTMLElement>('[data-error]');
+    const confirmEl = root.querySelector<HTMLElement>('[data-confirm]');
+    const fullEl = root.querySelector<HTMLElement>('[data-full]');
+    const submit = root.querySelector<HTMLButtonElement>('[data-submit]');
+    if (!form || !seatsEl || !errorEl || !confirmEl || !fullEl || !submit) return;
+
+    const setSeats = (remaining: number, full: boolean) => {
+      if (full || remaining <= 0) {
+        seatsEl.textContent = '0 seats remaining';
+        form.hidden = true;
+        fullEl.hidden = false;
+        confirmEl.hidden = true;
+        return;
+      }
+      seatsEl.textContent = `${remaining} seat${remaining === 1 ? '' : 's'} remaining of ${capacity}`;
+    };
+
+    const showError = (message: string) => {
+      errorEl.hidden = false;
+      errorEl.textContent = message;
+    };
+
+    async function refreshSeats() {
+      if (!api) {
+        seatsEl.textContent = `${capacity} seats for this party`;
+        return;
+      }
+      try {
+        const response = await fetch(`${api}/api/seats?event=${encodeURIComponent(eventSlug)}`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Seat count unavailable');
+        setSeats(Number(data.remaining), Boolean(data.full));
+      } catch {
+        seatsEl.textContent = `${capacity} seats · availability updates when you RSVP`;
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorEl.hidden = true;
+      if (!api) {
+        showError('RSVP is not connected yet. Please try again later.');
+        return;
+      }
+      const payload = {
+        event: eventSlug,
+        name: (form.elements.namedItem('name') as HTMLInputElement).value,
+        email: (form.elements.namedItem('email') as HTMLInputElement).value,
+        partySize: Number((form.elements.namedItem('partySize') as HTMLInputElement).value),
+        allergies: (form.elements.namedItem('allergies') as HTMLTextAreaElement).value,
+        futureInvites: (form.elements.namedItem('futureInvites') as HTMLInputElement).checked,
+        website: (form.elements.namedItem('website') as HTMLInputElement).value,
+      };
+      submit.disabled = true;
+      submit.textContent = 'Saving…';
+      try {
+        const response = await fetch(`${api}/api/rsvp`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (response.status === 409 || data.error === 'full') {
+          setSeats(Number(data.remaining ?? 0), Number(data.remaining ?? 0) <= 0);
+          if (Number(data.remaining ?? 0) > 0) {
+            form.hidden = false;
+            fullEl.hidden = true;
+            showError(data.message || "We're full for that party size.");
+          }
+          return;
+        }
+        if (!response.ok) {
+          showError(data.message || 'We could not save that RSVP. Please try again.');
+          return;
+        }
+        form.hidden = true;
+        fullEl.hidden = true;
+        confirmEl.hidden = false;
+        if (typeof data.remaining === 'number') {
+          seatsEl.textContent = `${data.remaining} seat${data.remaining === 1 ? '' : 's'} remaining of ${capacity}`;
+        }
+      } catch {
+        showError('We could not reach the RSVP desk. Please try again.');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Press Start — RSVP';
+      }
+    });
+
+    refreshSeats();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-rsvp-root]').forEach(ready);
+</script>

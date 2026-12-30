@@ -24,6 +24,7 @@ const { event } = Astro.props;
   description={event.data.summary}
   image={event.data.ogImage}
   path={`/events/${event.id}`}
+  theme={event.data.theme}
 >
   <div class="page">
     <EventView event={event} />

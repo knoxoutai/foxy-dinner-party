@@ -1,0 +1,92 @@
+# One file = one party. The filename is the URL: /events/february-2027
+# Home shows the earliest party whose date is today or later.
+# Times are wall-clock in the zone from src/config.ts.
+# The day after `date`, the next build lists it in the Archive. See README.md.
+#
+# Saturday, February 27, 2027. Doors 2:00 PM PT, dinner 5:00 PM PT, hold until 10:00 PM.
+# `time` is the 2:00 PM door (schema/calendar start). Visible copy shows doors and dinner.
+# RSVP is the on-site form. Hero/OG files below are placeholders — swap the paths when final art lands.
+#   hero: /images/february-2027/hero.webp   (SVG stand-in also at hero.svg)
+#   og:   /images/february-2027/og.jpg     (SVG stand-in also at og.svg)
+
+title: "Foxy's Duck Hunt: NES, Genesis, and a Very Serious Retro Game Night"
+date: "2027-02-27"
+dateLabel: "Saturday, February 27, 2027"
+time: "14:00"
+endTime: "22:00"
+doors: "2:00 PM PT"
+dinner: "5:00 PM PT"
+summary: "A black-and-gold Duck Hunt party on Saturday, February 27, 2027. Doors at 2:00 PM PT, dinner at 5:00 PM PT, with 80s and 90s Nintendo and Sega on the big screen. Bring nothing but yourself."
+rsvpMode: form
+rsvpLabel: "Press Start — RSVP"
+capacity: 35
+theme: retro
+shortFaq: true
+location: "Foxy's Dinner Party"
+hero: /images/february-2027/hero.webp
+heroAlt: "Pixel-art placeholder: gold ducks, a crosshair, and Press Start on a black field for Foxy's Duck Hunt night"
+heroWidth: 1280
+heroHeight: 720
+heroFrame: false
+ogImage: /images/february-2027/og.jpg
+sections:
+  - type: prose
+    paragraphs:
+      - "Gather 'round, high-score hunters and anyone who still blows on a cartridge. You're cordially invited to **Foxy's Duck Hunt**, a black-and-gold retro game night on **Saturday, February 27, 2027**. Doors open at **2:00 PM PT**. Dinner is at **5:00 PM PT**. The NES and the Genesis will already be warm."
+      - "This is an afternoon of **Duck Hunt**, 80s and 90s Nintendo and Sega, and a table that still knows how to dress for dinner. Crosshairs optional. Appetite mandatory. Think pixel glow, gold trim, and a fox who takes the leaderboard personally."
+      - "You bring **nothing**. No dish, no potluck tray, no host gift. Show up, eat, play, and try not to shoot the dog. [Press Start](rsvp) if you want a seat — there are **35** of them."
+  - type: actions
+    links:
+      - label: "Press Start — RSVP"
+        to: rsvp
+  - type: steps
+    heading: "How the Night Plays"
+    lead: "Three continues, no quarters required:"
+    paragraphs:
+      - "We'll keep the room in Foxy black and gold, with just enough 8-bit mischief to make the chandelier feel like a boss fight."
+    steps:
+      - label: "Doors"
+        text: "2:00 PM PT. Controllers out, cocktails up, first rounds of Duck Hunt while people arrive."
+      - label: "Dinner"
+        text: "5:00 PM PT. Sit down, eat like a champion, argue about whether the Genesis blast processing was real."
+      - label: "Free Play"
+        text: "After plates, the night stays open until about 10:00 PM PT. Trade seats, chase a high score, request the weird cartridge."
+  - type: menu
+    heading: "Sample Menu Highlights:"
+    intro: "Optional dress suggestion: retro gamer or arcade attire. A bomber jacket, a high-score tee, or black-tie with a cartridge in the pocket all count. Come as you are if that's more your speed."
+    items:
+      - "\"Pixel-Perfect Roast, Carved Like a Boss Drop\""
+      - "\"8-Bit Potatoes, Crisped to Continue\""
+      - "\"Salad with a Crosshair of Citrus\""
+      - "\"Controller-Callused Bread and Gold Butter\""
+      - "\"A Dessert That Unlocks After Dinner\""
+  - type: cocktail
+    name: "Zapper Coupe"
+    description: "gin, a snap of ginger, lemon, and a gold rim, served cold enough to reset the round. Looks like a continue. Drinks like a victory lap."
+  - type: callout
+    heading: "Mark Your Calendar:"
+    showCalendar: true
+    paragraphs:
+      - "The hunt begins on **Saturday, February 27, 2027**. Doors open at **2:00 PM PT**, dinner is at **5:00 PM PT**, and the hold runs until about **10:00 PM PT**."
+      - "[RSVP on this page](rsvp) to claim a seat. Capacity is 35. You still bring nothing."
+  - type: rsvp
+    heading: "Press Start to RSVP"
+    kicker: "Ducks, Dinner & 16-Bit Nerve"
+    paragraphs:
+      - "Join us on **Saturday, February 27, 2027**. Doors **2:00 PM PT** · Dinner **5:00 PM PT**."
+      - "Tell us who is coming, how many seats you need, and any allergies or food restrictions. Then check your email — including spam — for the confirmation from **noreply@mail.foxydinnerparty.com**."
+  - type: callout
+    heading: "Allergies & Food Restrictions"
+    paragraphs:
+      - "Got an allergy, a hard no, or a guest who considers mushrooms a personal enemy? Put it on the RSVP form. The games stay chaotic. The plates can flex."
+      - "More answers, including the confirmation-email scavenger hunt, live on the [FAQ](/faq)."
+  - type: prose
+    rule: true
+    paragraphs:
+      - "Don't miss the ducks, or the dinner. Our gatherings are legendary, and this one comes with extra lives and a very serious high-score table."
+  - type: actions
+    links:
+      - label: "Reserve Your Seat"
+        to: rsvp
+      - label: "See FAQs"
+        to: faq

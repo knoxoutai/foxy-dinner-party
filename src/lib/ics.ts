@@ -22,7 +22,9 @@ function fold(line: string): string {
 export function buildIcs(id: string, data: PartyData, pageUrl: string): string {
   const start = zonedWallTimeToUtc(data.date, data.time);
   const end = zonedWallTimeToUtc(data.date, data.endTime);
-  const description = [data.summary, `Doors open at ${data.doors} (${timeZone}).`, pageUrl, `RSVP: ${data.rsvpUrl}`]
+  const rsvpLine = data.rsvpUrl ? `RSVP: ${data.rsvpUrl}` : `RSVP: ${pageUrl}`;
+  const dinnerNote = data.dinner ? ` Dinner at ${data.dinner}.` : '';
+  const description = [data.summary, `Doors open at ${data.doors} (${timeZone}).${dinnerNote}`, pageUrl, rsvpLine]
     .filter(Boolean)
     .join('\n\n');
   const where = [data.location, data.address].filter(Boolean).join(', ');

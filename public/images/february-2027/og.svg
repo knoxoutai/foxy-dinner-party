@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Social placeholder for Foxy's Duck Hunt retro game night">
+  <rect width="1200" height="630" fill="#100e0c"/>
+  <rect x="18" y="18" width="1164" height="594" fill="none" stroke="#e7c56a" stroke-width="3"/>
+  <circle cx="600" cy="210" r="52" fill="none" stroke="#e7c56a" stroke-width="4"/>
+  <path d="M536 210h32M632 210h32M600 146v32M600 242v32" stroke="#e7c56a" stroke-width="4"/>
+  <text x="600" y="400" text-anchor="middle" fill="#fff1c4" font-family="monospace" font-size="46">DUCK HUNT</text>
+  <text x="600" y="450" text-anchor="middle" fill="#e7c56a" font-family="monospace" font-size="20">NES · GENESIS · DINNER</text>
+  <text x="600" y="520" text-anchor="middle" fill="#f6f0e4" font-family="serif" font-size="26">SATURDAY FEBRUARY 27 2027</text>
+</svg>

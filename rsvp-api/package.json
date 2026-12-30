@@ -1,0 +1,13 @@
+{
+  "name": "foxy-rsvp-api",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "GHL_MOCK=1 node server.js",
+    "start": "GHL_MOCK=1 node server.js",
+    "test": "GHL_MOCK=1 GHL_FORBID_LIVE=1 node --test test/*.test.js"
+  }
+}

@@ -85,7 +85,8 @@ export function toOffsetIso(date: string, time: string, zone = timeZone): string
 export function googleCalendarUrl(data: PartyData, pageUrl: string): string {
   const start = `${data.date.replaceAll('-', '')}T${data.time.replace(':', '')}00`;
   const end = `${data.date.replaceAll('-', '')}T${data.endTime.replace(':', '')}00`;
-  const details = [data.summary, pageUrl, `RSVP: ${data.rsvpUrl}`].filter(Boolean).join('\n\n');
+  const rsvpLine = data.rsvpUrl ? `RSVP: ${data.rsvpUrl}` : `RSVP: ${pageUrl}`;
+  const details = [data.summary, pageUrl, rsvpLine].filter(Boolean).join('\n\n');
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: data.title,
