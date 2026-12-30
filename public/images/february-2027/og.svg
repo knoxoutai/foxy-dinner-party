@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Social placeholder for Foxy's Duck Hunt retro game night">
-  <rect width="1200" height="630" fill="#100e0c"/>
-  <rect x="18" y="18" width="1164" height="594" fill="none" stroke="#e7c56a" stroke-width="3"/>
-  <circle cx="600" cy="210" r="52" fill="none" stroke="#e7c56a" stroke-width="4"/>
-  <path d="M536 210h32M632 210h32M600 146v32M600 242v32" stroke="#e7c56a" stroke-width="4"/>
-  <text x="600" y="400" text-anchor="middle" fill="#fff1c4" font-family="monospace" font-size="46">DUCK HUNT</text>
-  <text x="600" y="450" text-anchor="middle" fill="#e7c56a" font-family="monospace" font-size="20">NES · GENESIS · DINNER</text>
-  <text x="600" y="520" text-anchor="middle" fill="#f6f0e4" font-family="serif" font-size="26">SATURDAY FEBRUARY 27 2027</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Social preview of the original NES-era Duck Hunt mashup scene">
+  <rect width="1200" height="630" fill="#3cbcfc"/>
+  <rect y="450" width="1200" height="100" fill="#00a800"/>
+  <rect y="550" width="1200" height="80" fill="#000"/>
+  <rect x="8" y="8" width="1184" height="614" fill="none" stroke="#e7c56a" stroke-width="10"/>
+  <text x="600" y="430" text-anchor="middle" fill="#fcfcfc" font-family="monospace" font-size="34">PRESS START</text>
+  <text x="36" y="605" fill="#fcfcfc" font-family="monospace" font-size="26">SHOT    HIT    SCORE 01200</text>
 </svg>
