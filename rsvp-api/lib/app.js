@@ -124,13 +124,25 @@ export async function processRsvp({ body, ghl }) {
   }
 }
 
-export function applyCors(result, origin, allowedOriginEnv) {
+export function rejectDisallowedOrigin(origin, allowedOriginEnv) {
   const allowed = parseAllowedOrigins(allowedOriginEnv);
-  const headers = { ...result.headers, ...corsHeaders(origin, allowed) };
   if (!originAllowed(origin, allowed)) {
     return json(403, { error: 'forbidden', message: 'Origin not allowed.' }, corsHeaders(origin, allowed));
   }
-  return { ...result, headers };
+  return null;
+}
+
+export function applyCors(result, origin, allowedOriginEnv) {
+  const blocked = rejectDisallowedOrigin(origin, allowedOriginEnv);
+  if (blocked) return blocked;
+  const allowed = parseAllowedOrigins(allowedOriginEnv);
+  return { ...result, headers: { ...result.headers, ...corsHeaders(origin, allowed) } };
+}
+
+export function honeypotFilled(body) {
+  if (!body || typeof body !== 'object') return false;
+  const honeypot = typeof body.website === 'string' ? body.website.trim() : body.website;
+  return Boolean(honeypot);
 }
 
 export function checkRateLimit(ip) {

@@ -2,10 +2,13 @@ import {
   applyCors,
   checkRateLimit,
   handleOptions,
+  honeypotFilled,
   processRsvp,
   processSeats,
+  rejectDisallowedOrigin,
 } from './app.js';
 import { createRuntime } from './runtime.js';
+import { getEvent } from './events.js';
 
 function clientIp(req) {
   const forwarded = req.headers['x-forwarded-for'];
@@ -58,6 +61,13 @@ export async function handleNode(req, res, route, runtime = createRuntime()) {
       return;
     }
 
+    // Origin / CORS must fail closed before any GoHighLevel read or write.
+    const blocked = rejectDisallowedOrigin(origin, runtime.allowedOrigin);
+    if (blocked) {
+      send(res, blocked);
+      return;
+    }
+
     if (route === 'seats') {
       if (req.method !== 'GET') {
         send(res, applyCors({ status: 405, headers: {}, body: { error: 'method', message: 'GET only.' } }, origin, runtime.allowedOrigin));
@@ -86,6 +96,28 @@ export async function handleNode(req, res, route, runtime = createRuntime()) {
           res,
           applyCors(
             { status: 400, headers: {}, body: { error: 'invalid', message: 'Send the RSVP as JSON.' } },
+            origin,
+            runtime.allowedOrigin,
+          ),
+        );
+        return;
+      }
+      if (honeypotFilled(body)) {
+        const slug = typeof body?.event === 'string' ? body.event : body?.slug;
+        const event = getEvent(typeof slug === 'string' ? slug : '');
+        send(
+          res,
+          applyCors(
+            {
+              status: 200,
+              headers: {},
+              body: {
+                ok: true,
+                updated: false,
+                remaining: event?.capacity ?? 0,
+                message: "You're on the list.",
+              },
+            },
             origin,
             runtime.allowedOrigin,
           ),

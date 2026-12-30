@@ -26,7 +26,7 @@ Never put `GHL_TOKEN` in the Astro site, GitHub Pages, or any `PUBLIC_` variable
 
 1. Create a Vercel project from this GitHub repo.
 2. Set **Root Directory** to `rsvp-api`.
-3. Framework preset: Other. No build command is required.
+3. Framework preset: Other. Leave the build command empty. Vercel serves `api/rsvp.js` at `/api/rsvp` and `api/seats.js` at `/api/seats`.
 4. Add the environment variables above.
 5. Deploy. Note the production URL, for example `https://foxy-rsvp-api.vercel.app`.
 6. On the GitHub repo, set the Actions variable `PUBLIC_RSVP_API_URL` to that origin (no trailing slash). The Pages workflow reads it at build time.
@@ -48,7 +48,7 @@ npx vercel --prod
 - `GET /api/seats?event=february-2027` — `{ capacity, taken, remaining, full }`
 - `POST /api/rsvp` — JSON body: `event`, `name`, `email`, `partySize`, `allergies`, `futureInvites`, `website` (honeypot)
 
-CORS is limited to `ALLOWED_ORIGIN`.
+CORS is limited to `ALLOWED_ORIGIN`. A disallowed Origin, the wrong method, or a filled honeypot is rejected before any GoHighLevel call.
 
 ## Local mock
 

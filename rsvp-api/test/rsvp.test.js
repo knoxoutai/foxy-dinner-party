@@ -1,6 +1,7 @@
 import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { processRsvp, processSeats, applyCors, handleOptions } from '../lib/app.js';
+import { handleNode } from '../lib/http.js';
 import { createMockGhl, seedFullParty } from '../lib/mock-ghl.js';
 import { getEvent } from '../lib/events.js';
 import { FIELDS } from '../lib/fields.js';
@@ -173,6 +174,100 @@ describe('CORS and live-call guard', () => {
 
     const preflight = handleOptions('http://localhost:4321', 'https://foxydinnerparty.com,http://localhost:4321');
     assert.equal(preflight.status, 204);
+  });
+
+  it('never calls GHL when the request origin is not allowed', async () => {
+    const ghl = createMockGhl();
+    const req = {
+      method: 'POST',
+      url: '/api/rsvp',
+      headers: {
+        origin: 'https://evil.example',
+        host: 'localhost',
+        'content-type': 'application/json',
+      },
+      body: validBody({ email: 'blocked@example.test' }),
+      socket: { remoteAddress: '127.0.0.1' },
+    };
+    const res = {
+      statusCode: 200,
+      headers: {},
+      body: '',
+      setHeader(key, value) {
+        this.headers[key] = value;
+      },
+      end(chunk) {
+        this.body = chunk ?? '';
+      },
+    };
+    await handleNode(req, res, 'rsvp', {
+      ghl,
+      allowedOrigin: 'https://foxydinnerparty.com,http://localhost:4321',
+    });
+    assert.equal(res.statusCode, 403);
+    assert.equal(ghl.calls.length, 0);
+    assert.equal(ghl.list().length, 0);
+  });
+
+  it('never calls GHL when the honeypot is filled', async () => {
+    const ghl = createMockGhl();
+    const req = {
+      method: 'POST',
+      url: '/api/rsvp',
+      headers: {
+        origin: 'https://foxydinnerparty.com',
+        host: 'localhost',
+      },
+      body: validBody({ website: 'http://spam.test', email: 'bot@example.test' }),
+      socket: { remoteAddress: '127.0.0.1' },
+    };
+    const res = {
+      statusCode: 200,
+      headers: {},
+      body: '',
+      setHeader(key, value) {
+        this.headers[key] = value;
+      },
+      end(chunk) {
+        this.body = chunk ?? '';
+      },
+    };
+    await handleNode(req, res, 'rsvp', {
+      ghl,
+      allowedOrigin: 'https://foxydinnerparty.com',
+    });
+    assert.equal(res.statusCode, 200);
+    assert.equal(ghl.calls.length, 0);
+  });
+
+  it('never calls GHL when the RSVP method is wrong', async () => {
+    const ghl = createMockGhl();
+    const req = {
+      method: 'GET',
+      url: '/api/rsvp',
+      headers: {
+        origin: 'https://foxydinnerparty.com',
+        host: 'localhost',
+      },
+      socket: { remoteAddress: '127.0.0.1' },
+    };
+    const res = {
+      statusCode: 200,
+      headers: {},
+      body: '',
+      setHeader(key, value) {
+        this.headers[key] = value;
+      },
+      end(chunk) {
+        this.body = chunk ?? '';
+      },
+    };
+    await handleNode(req, res, 'rsvp', {
+      ghl,
+      allowedOrigin: 'https://foxydinnerparty.com',
+    });
+    assert.equal(res.statusCode, 405);
+    assert.equal(ghl.calls.length, 0);
   });
 
   it('refuses to construct a live client call while tests forbid GHL', async () => {
