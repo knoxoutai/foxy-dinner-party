@@ -168,6 +168,7 @@ const configured = Boolean(apiUrl);
         form.hidden = true;
         fullEl.hidden = true;
         confirmEl.hidden = false;
+        confirmEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (typeof data.remaining === 'number') {
           seatsEl.textContent = `${data.remaining} seat${data.remaining === 1 ? '' : 's'} remaining of ${capacity}`;
         }
