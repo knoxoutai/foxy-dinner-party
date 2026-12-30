@@ -1,6 +1,7 @@
 import { createGhlClient } from './ghl.js';
 import { createMockGhl, seedFullParty } from './mock-ghl.js';
 import { getEvent } from './events.js';
+import { verifyTurnstileToken } from './turnstile.js';
 
 let mockSingleton;
 
@@ -34,5 +35,7 @@ export function createRuntime(env = process.env) {
     ghl,
     allowedOrigin: env.ALLOWED_ORIGIN,
     mock: useMock(env),
+    turnstileSecret: env.TURNSTILE_SECRET_KEY ?? '',
+    verifyTurnstile: (args) => verifyTurnstileToken({ ...args, secret: env.TURNSTILE_SECRET_KEY ?? '' }),
   };
 }

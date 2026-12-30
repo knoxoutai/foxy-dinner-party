@@ -57,7 +57,7 @@ describe('RSVP against mock GHL', () => {
     const result = await processRsvp({ body: validBody(), ghl });
     assert.equal(result.status, 200);
     assert.equal(result.body.ok, true);
-    assert.equal(result.body.remaining, 33);
+    assert.equal(result.body.remaining, 28);
 
     const upsert = ghl.calls.find((call) => call.op === 'upsertContact');
     assert.ok(upsert);
@@ -108,7 +108,7 @@ describe('RSVP against mock GHL', () => {
   it('lets a repeat RSVP change party size without double counting', async () => {
     const first = await processRsvp({ body: validBody({ partySize: 2 }), ghl });
     assert.equal(first.status, 200);
-    assert.equal(first.body.remaining, 33);
+    assert.equal(first.body.remaining, 28);
 
     const second = await processRsvp({
       body: validBody({ partySize: 4, allergies: 'Vegetarian, no dairy' }),
@@ -116,7 +116,7 @@ describe('RSVP against mock GHL', () => {
     });
     assert.equal(second.status, 200);
     assert.equal(second.body.updated, true);
-    assert.equal(second.body.remaining, 31);
+    assert.equal(second.body.remaining, 26);
 
     const seats = await processSeats({ query: { event: 'february-2027' }, ghl });
     assert.equal(seats.body.taken, 4);
@@ -134,7 +134,7 @@ describe('RSVP against mock GHL', () => {
           name: 'Full Table',
           email: 'table@example.test',
           tags: ['foxy', event.tag],
-          customFields: [{ id: FIELDS.partySize, value: 33 }],
+          customFields: [{ id: FIELDS.partySize, value: 28 }],
         },
         {
           id: 'justin',
@@ -146,7 +146,7 @@ describe('RSVP against mock GHL', () => {
       ],
     });
     const seats = await processSeats({ query: { event: 'february-2027' }, ghl });
-    assert.equal(seats.body.taken, 34);
+    assert.equal(seats.body.taken, 29);
     const grow = await processRsvp({ body: validBody({ partySize: 3 }), ghl });
     assert.equal(grow.status, 409);
     assert.equal(grow.body.error, 'full');
@@ -279,5 +279,113 @@ describe('CORS and live-call guard', () => {
       },
     });
     await assert.rejects(() => client.findByEmail('justin@example.test'), /forbidden/i);
+  });
+});
+
+function mockRes() {
+  return {
+    statusCode: 200,
+    headers: {},
+    body: '',
+    setHeader(key, value) {
+      this.headers[key] = value;
+    },
+    end(chunk) {
+      this.body = chunk ?? '';
+    },
+  };
+}
+
+describe('Turnstile verification', () => {
+  it('skips verification when TURNSTILE_SECRET_KEY is unset', async () => {
+    const ghl = createMockGhl();
+    const req = {
+      method: 'POST',
+      url: '/api/rsvp',
+      headers: { origin: 'https://foxydinnerparty.com', host: 'localhost' },
+      body: validBody({ email: 'nosecret@example.test' }),
+      socket: { remoteAddress: '127.0.0.1' },
+    };
+    const res = mockRes();
+    await handleNode(req, res, 'rsvp', {
+      ghl,
+      allowedOrigin: 'https://foxydinnerparty.com',
+      turnstileSecret: '',
+    });
+    assert.equal(res.statusCode, 200);
+    assert.equal(ghl.calls.some((call) => call.op === 'upsertContact'), true);
+  });
+
+  it('requires a token when the secret is set', async () => {
+    const ghl = createMockGhl();
+    let verified = 0;
+    const req = {
+      method: 'POST',
+      url: '/api/rsvp',
+      headers: { origin: 'https://foxydinnerparty.com', host: 'localhost' },
+      body: validBody({ email: 'notoken@example.test' }),
+      socket: { remoteAddress: '127.0.0.1' },
+    };
+    const res = mockRes();
+    await handleNode(req, res, 'rsvp', {
+      ghl,
+      allowedOrigin: 'https://foxydinnerparty.com',
+      turnstileSecret: 'test-secret',
+      verifyTurnstile: async () => {
+        verified += 1;
+        return { ok: false };
+      },
+    });
+    assert.equal(res.statusCode, 400);
+    assert.match(JSON.parse(res.body).message, /captcha/i);
+    assert.equal(verified, 1);
+    assert.equal(ghl.calls.length, 0);
+  });
+
+  it('never calls GHL when Turnstile verification fails', async () => {
+    const ghl = createMockGhl();
+    const req = {
+      method: 'POST',
+      url: '/api/rsvp',
+      headers: { origin: 'https://foxydinnerparty.com', host: 'localhost' },
+      body: validBody({ email: 'badtoken@example.test', turnstileToken: 'bad-token' }),
+      socket: { remoteAddress: '127.0.0.1' },
+    };
+    const res = mockRes();
+    await handleNode(req, res, 'rsvp', {
+      ghl,
+      allowedOrigin: 'https://foxydinnerparty.com',
+      turnstileSecret: 'test-secret',
+      verifyTurnstile: async ({ token }) => {
+        assert.equal(token, 'bad-token');
+        return { ok: false };
+      },
+    });
+    assert.equal(res.statusCode, 400);
+    assert.equal(ghl.calls.length, 0);
+    assert.equal(ghl.list().length, 0);
+  });
+
+  it('accepts a mocked successful Turnstile check', async () => {
+    const ghl = createMockGhl();
+    const req = {
+      method: 'POST',
+      url: '/api/rsvp',
+      headers: { origin: 'https://foxydinnerparty.com', host: 'localhost' },
+      body: validBody({ email: 'goodtoken@example.test', turnstileToken: 'good-token' }),
+      socket: { remoteAddress: '127.0.0.1' },
+    };
+    const res = mockRes();
+    await handleNode(req, res, 'rsvp', {
+      ghl,
+      allowedOrigin: 'https://foxydinnerparty.com',
+      turnstileSecret: 'test-secret',
+      verifyTurnstile: async ({ token }) => {
+        assert.equal(token, 'good-token');
+        return { ok: true };
+      },
+    });
+    assert.equal(res.statusCode, 200);
+    assert.equal(ghl.calls.some((call) => call.op === 'upsertContact'), true);
   });
 });

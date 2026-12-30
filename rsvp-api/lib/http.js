@@ -9,6 +9,7 @@ import {
 } from './app.js';
 import { createRuntime } from './runtime.js';
 import { getEvent } from './events.js';
+import { turnstileRequired } from './turnstile.js';
 
 function clientIp(req) {
   const forwarded = req.headers['x-forwarded-for'];
@@ -123,6 +124,29 @@ export async function handleNode(req, res, route, runtime = createRuntime()) {
           ),
         );
         return;
+      }
+      if (turnstileRequired(runtime.turnstileSecret)) {
+        const verify = runtime.verifyTurnstile
+          ? await runtime.verifyTurnstile({ token: body?.turnstileToken, ip: clientIp(req) })
+          : { ok: false };
+        if (!verify?.ok) {
+          send(
+            res,
+            applyCors(
+              {
+                status: 400,
+                headers: {},
+                body: {
+                  error: 'captcha',
+                  message: 'Please complete the captcha and try again.',
+                },
+              },
+              origin,
+              runtime.allowedOrigin,
+            ),
+          );
+          return;
+        }
       }
       const result = await processRsvp({ body, ghl: runtime.ghl });
       send(res, applyCors(result, origin, runtime.allowedOrigin));

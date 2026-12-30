@@ -9,7 +9,7 @@ export const EVENTS = {
     date: '2027-02-27',
     url: 'https://foxydinnerparty.com/events/february-2027',
     arrivalTime: 'Doors 2:00 PM PT · Dinner 5:00 PM PT',
-    capacity: 35,
+    capacity: 30,
     maxPartySize: 6,
     tag: 'foxy-rsvp-february-2027',
   },

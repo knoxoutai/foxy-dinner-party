@@ -66,7 +66,7 @@ In the repo: **Settings → Pages → Build and deployment → Source: GitHub Ac
 
 `public/CNAME` is published as `foxydinnerparty.com`. The workflow deploys `dist/` on every push to `main`.
 
-On-site RSVP posts to the Vercel project in `rsvp-api/`. Set the GitHub Actions variable `PUBLIC_RSVP_API_URL` to that API origin (no trailing slash) so the static build knows where to send the form. Deploy steps and secrets live in `rsvp-api/README.md`. The GoHighLevel token never goes in this site.
+On-site RSVP posts to the Vercel project in `rsvp-api/`. Set the GitHub Actions variable `PUBLIC_RSVP_API_URL` to that API origin (no trailing slash) so the static build knows where to send the form. When Cloudflare Turnstile is ready, also set the Actions variable `PUBLIC_TURNSTILE_SITE_KEY`. Deploy steps and secrets live in `rsvp-api/README.md`. The GoHighLevel token never goes in this site.
 
 ### DNS
 

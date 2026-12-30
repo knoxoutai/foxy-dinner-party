@@ -5,7 +5,7 @@ import DecoFrame from './DecoFrame.astro';
 import RsvpForm from './RsvpForm.astro';
 import faq from '../data/faq.json';
 import { renderInline } from '../lib/inline';
-import { rsvpApiUrl, timeZone } from '../config';
+import { rsvpApiUrl, timeZone, turnstileSiteKey } from '../config';
 import {
   formatClock,
   googleCalendarUrl,
@@ -275,8 +275,9 @@ function showRule(section: (typeof data.sections)[number], index: number) {
               <RsvpForm
                 eventSlug={event.id}
                 apiUrl={rsvpApiUrl}
-                capacity={data.capacity ?? 35}
+                capacity={data.capacity ?? 30}
                 arrivalLabel={arrivalLabel}
+                turnstileSiteKey={turnstileSiteKey}
               />
             ) : (
               <div class="actions center">
