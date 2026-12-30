@@ -13,12 +13,23 @@ Set these on the Vercel project (Production, and Preview if you use it):
 | `GHL_TOKEN` | Private integration token for the Foxy location. Server only. |
 | `GHL_LOCATION_ID` | `ZKvkLDQhy0dTCZHmg12P` |
 | `ALLOWED_ORIGIN` | `https://foxydinnerparty.com` — comma-separate extras such as `http://localhost:4321` for local site work |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret. Leave unset until the keys exist. |
 
 Optional:
 
 | Name | Value |
 | --- | --- |
 | `GHL_MOCK` | `1` forces the in-memory mock. Local `npm run dev` always mocks. |
+
+### Turnstile rollout
+
+The keys do not exist yet, so verification stays off until both sides are configured.
+
+- If `TURNSTILE_SECRET_KEY` is unset, the API skips captcha checks.
+- If the site is built without `PUBLIC_TURNSTILE_SITE_KEY`, the form does not render the widget.
+- Once **both** are set, the form sends `turnstileToken` and the API verifies it with Cloudflare before any GoHighLevel call.
+
+Set `PUBLIC_TURNSTILE_SITE_KEY` as a GitHub Actions variable, the same way as `PUBLIC_RSVP_API_URL`.
 
 Never put `GHL_TOKEN` in the Astro site, GitHub Pages, or any `PUBLIC_` variable.
 
@@ -29,7 +40,7 @@ Never put `GHL_TOKEN` in the Astro site, GitHub Pages, or any `PUBLIC_` variable
 3. Framework preset: Other. Leave the build command empty. Vercel serves `api/rsvp.js` at `/api/rsvp` and `api/seats.js` at `/api/seats`.
 4. Add the environment variables above.
 5. Deploy. Note the production URL, for example `https://foxy-rsvp-api.vercel.app`.
-6. On the GitHub repo, set the Actions variable `PUBLIC_RSVP_API_URL` to that origin (no trailing slash). The Pages workflow reads it at build time.
+6. On the GitHub repo, set the Actions variable `PUBLIC_RSVP_API_URL` to that origin (no trailing slash). When Turnstile is ready, also set `PUBLIC_TURNSTILE_SITE_KEY`. The Pages workflow reads both at build time.
 7. Rebuild the Pages site (`workflow_dispatch` on **Deploy to GitHub Pages**, or push to `main`).
 
 CLI, from this folder:
@@ -46,9 +57,9 @@ npx vercel --prod
 ## Endpoints
 
 - `GET /api/seats?event=february-2027` — `{ capacity, taken, remaining, full }`
-- `POST /api/rsvp` — JSON body: `event`, `name`, `email`, `partySize`, `allergies`, `futureInvites`, `website` (honeypot)
+- `POST /api/rsvp` — JSON body: `event`, `name`, `email`, `partySize`, `allergies`, `futureInvites`, `website` (honeypot), `turnstileToken` (when Turnstile is enabled)
 
-CORS is limited to `ALLOWED_ORIGIN`. A disallowed Origin, the wrong method, or a filled honeypot is rejected before any GoHighLevel call.
+CORS is limited to `ALLOWED_ORIGIN`. A disallowed Origin, the wrong method, a filled honeypot, or a failed captcha is rejected before any GoHighLevel call.
 
 ## Local mock
 

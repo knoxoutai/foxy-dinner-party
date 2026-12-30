@@ -19,7 +19,7 @@ dinner: "5:00 PM PT"
 summary: "A black-and-gold Duck Hunt party on Saturday, February 27, 2027. Doors at 2:00 PM PT, dinner at 5:00 PM PT, with 80s and 90s Nintendo and Sega on the big screen. Bring nothing but yourself."
 rsvpMode: form
 rsvpLabel: "Press Start — RSVP"
-capacity: 35
+capacity: 30
 theme: retro
 shortFaq: true
 location: "Foxy's Dinner Party"
@@ -34,7 +34,7 @@ sections:
     paragraphs:
       - "Gather 'round, high-score hunters and anyone who still blows on a cartridge. You're cordially invited to **Foxy's Duck Hunt**, a black-and-gold retro game night on **Saturday, February 27, 2027**. Doors open at **2:00 PM PT**. Dinner is at **5:00 PM PT**. The NES and the Genesis will already be warm."
       - "This is an afternoon of **Duck Hunt**, 80s and 90s Nintendo and Sega, and a table that still knows how to dress for dinner. Crosshairs optional. Appetite mandatory. Think pixel glow, gold trim, and a fox who takes the leaderboard personally."
-      - "You bring **nothing**. No dish, no potluck tray, no host gift. Show up, eat, play, and try not to shoot the dog. [Press Start](rsvp) if you want a seat — there are **35** of them."
+      - "You bring **nothing**. No dish, no potluck tray, no host gift. Show up, eat, play, and try not to shoot the dog. [Press Start](rsvp) if you want a seat — there are **30** of them."
   - type: actions
     links:
       - label: "Press Start — RSVP"
@@ -68,7 +68,7 @@ sections:
     showCalendar: true
     paragraphs:
       - "The hunt begins on **Saturday, February 27, 2027**. Doors open at **2:00 PM PT**, dinner is at **5:00 PM PT**, and the hold runs until about **10:00 PM PT**."
-      - "[RSVP on this page](rsvp) to claim a seat. Capacity is 35. You still bring nothing."
+      - "[RSVP on this page](rsvp) to claim a seat. Capacity is 30. You still bring nothing."
   - type: rsvp
     heading: "Press Start to RSVP"
     kicker: "Ducks, Dinner & 16-Bit Nerve"
